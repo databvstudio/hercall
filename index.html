@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#17304E">
 <title>HerCall | Dados e apoio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root {
   --navy:#17304e; --magenta:#a4106c; --page:#fbfafb; --white:#fff;
@@ -33,201 +34,226 @@ header { display:flex; align-items:center; justify-content:space-between; gap:.7
 .wordmark img { display:block; width:calc(clamp(9rem,18vw,11.25rem) * var(--wordmark-scale, 1)); max-width:100%; height:auto }
 html[lang="pt-BR"] .wordmark img { --wordmark-scale:1.17 }
 html[lang="es"] .wordmark img { --wordmark-scale:1.22 }
-.layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); grid-template-areas:"dash info"; align-items:start; gap:1rem }
-.dashboard { grid-area:dash; padding:.85rem; border-radius:.85rem; background:var(--lavender) }
-.info { grid-area:info; display:grid; gap:1.15rem }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:1rem }
+.dashboard { padding:.85rem; border-radius:.85rem; background:var(--lavender) }
+.info { display:grid; gap:.85rem }
 .intro { padding:0 .3rem; margin-bottom:.1rem }
+.intro { display:grid; grid-template-columns:minmax(0,1fr) 5.5rem; align-items:center; gap:.35rem }
+.intro-copy { min-width:0 }
+.hero-hand { display:block; width:5.4rem; max-width:100%; height:auto; object-fit:contain }
 .intro h2 { font-size:clamp(1.25rem,2.35vw,1.65rem); color:var(--magenta); line-height:1.2; margin-bottom:.5rem }
 .intro p { font-size:.92rem }
-.help,.rights { padding:.85rem; border-radius:.85rem; background:var(--help) }
-.help h2,.rights h2,.dashboard h2 { font-size:1.08rem; margin-bottom:.35rem }
+.help,.rights,.support-resources { padding:.85rem; border-radius:.85rem; background:var(--help) }
+.help h2,.rights h2,.support-resources h2,.dashboard h2 { font-size:1.08rem; margin-bottom:.35rem }
 .select-shell { position:relative; margin-top:.35rem }
-.select-shell::after,.rights summary::after { content:""; display:inline-block; width:.45rem; height:.45rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) }
+.select-shell::after { content:""; display:inline-block; width:.45rem; height:.45rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); }
 .select-shell::after { position:absolute; right:.95rem; top:calc(50% - .35rem); pointer-events:none }
 label { font-size:.9rem }
 select { appearance:none; background:var(--white); border:1px solid #dda8c9; color:inherit; width:100%; min-height:2.8rem; padding:.45rem 2rem .45rem .7rem; border-radius:.55rem; font:inherit; font-weight:650 }
 .question { margin:1rem .12rem .55rem; font-size:clamp(1.3rem,2.55vw,1.8rem); line-height:1.18 }
 .contacts { display:grid; gap:.48rem }
-.contact { display:grid; place-items:center; gap:.25rem; min-height:3.85rem; border-radius:.6rem; background:var(--magenta); color:var(--white); text-align:center; padding:.6rem }
+.support-group { display:grid; gap:.48rem }
+.support-group-title { font-size:.9rem; margin:.3rem 0 0; color:var(--navy) }
+.contact { display:grid; place-items:center; gap:.1rem; min-height:3.85rem; border-radius:.6rem; background:var(--magenta); color:var(--white); text-align:center; text-decoration:none; padding:.6rem }
+.contact:hover { text-decoration:underline }
 .contact.emergency { background:var(--navy) }
+.contact svg { width:1.1rem; height:1.1rem }
 .contact-title { font-weight:750 }
-.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem .65rem }
-.contact-links a { color:inherit; padding:.35rem .6rem }
-.contact-links a[href^="tel:"] { font-size:1.1rem; font-weight:750; text-decoration:underline }
-.contact-links a:focus-visible { outline-color:currentColor }
-.contact.contact-resource { background:var(--white); color:var(--navy); border:1px solid var(--line) }
-.contact-resource .contact-links a { color:var(--magenta) }
+.contact-name { font-size:.8rem }
 .status:not(:empty) { margin-top:.55rem }
-.rights p { font-size:.88rem; margin:.3rem 0 }
-.rights summary { cursor:pointer; width:fit-content; list-style:none; color:var(--magenta); font-weight:650; padding:.3rem 0 }
-.rights summary::-webkit-details-marker { display:none }
-.rights summary::after { margin:0 0 .2rem .6rem }
-.rights details[open] summary::after { transform:rotate(225deg); margin-bottom:0 }
-.rights details[open] .closed-label,.rights details:not([open]) .open-label { display:none }
+.rights p,.support-resources p { font-size:.88rem; margin:.3rem 0 }
+.accordion summary { cursor:pointer; width:fit-content; list-style:none; color:var(--magenta); font-weight:700; padding:.2rem 0 }
+.accordion summary::-webkit-details-marker { display:none }
+.accordion summary::after { content:""; display:inline-block; width:.45rem; height:.45rem; margin:0 0 .2rem .6rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) }
+.accordion[open] summary::after { transform:rotate(225deg); margin-bottom:0 }
 .reference { border-top:1px solid var(--line); padding:.55rem 0 .3rem }
 .reference h3 { font-size:.92rem }
 .reference a { display:inline-block; font-size:.9rem; font-weight:650; padding:.2rem 0 }
-.contribute { justify-self:start; color:var(--muted); border:1px solid var(--line); background:var(--white); border-radius:.55rem; padding:.55rem .75rem; font:inherit }
-.report-external { display:inline-block; margin-top:.5rem; font-size:.875rem }
-.dash-note { margin-top:.45rem; font-size:.86rem }
-.report-frame { width:100%; min-height:32rem; border:0; background:var(--white); border-radius:.6rem }
-footer { width:fit-content; margin:.6rem auto 1.25rem; padding:0 .75rem; text-align:center; color:var(--muted); font-size:.78rem }
+.contribute { justify-self:start; color:var(--white); border:1px solid var(--magenta); background:var(--magenta); border-radius:.65rem; padding:.65rem .9rem; font:inherit; font-weight:700; cursor:pointer }
+.contribute:hover { filter:brightness(.94) }
+.contribute-dialog { width:min(42rem,calc(100% - 1.2rem)); max-width:none; max-height:calc(100dvh - 1.2rem); padding:1rem; border:1px solid var(--line); border-radius:1rem; color:var(--navy); background:var(--page) }
+.contribute-dialog::backdrop { background:#10182799 }
+.contribute-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.5rem }
+.contribute-dialog-header h2 { font-size:1.2rem }
+.dialog-close { display:grid; place-items:center; width:2.5rem; height:2.5rem; border:1px solid var(--line); border-radius:50%; background:var(--white); color:var(--navy); font-size:1.5rem; cursor:pointer }
+.form-intro,.form-fallback { margin:.45rem 0; font-size:.9rem }
+.contribute-dialog iframe { display:block; width:100%; height:min(68vh,720px); min-height:28rem; border:1px solid var(--line); border-radius:.6rem; background:var(--white) }
+.address-links { display:flex; flex-wrap:wrap; gap:.25rem .7rem; margin-top:-.15rem }
+.address-links a { font-size:.86rem; font-weight:650 }
+.contact > a { color:inherit; padding:.2rem }
+.contact .contact-name { display:block }
+.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem }
+.resource-card { display:grid; gap:.3rem; padding:.7rem; border:1px solid var(--line); border-radius:.65rem; background:var(--white) }
+.resource-card h4 { font-size:.95rem }
+.resource-card p { font-size:.84rem; overflow-wrap:anywhere }
+.resource-card .resource-type { color:var(--muted); font-size:.78rem }
+.coverage-panel { display:grid; gap:.55rem }
+.coverage-intro { font-size:.85rem }
+.map-legend { display:flex; flex-wrap:wrap; gap:.45rem .85rem; font-size:.78rem }
+.map-legend-item { display:inline-flex; align-items:center; gap:.35rem }
+.map-swatch,.coverage-pin { display:inline-block; width:.62rem; height:.62rem; border-radius:50% }
+.map-swatch.contacts,.coverage-pin.contacts { background:var(--magenta) }
+.map-swatch.laws,.coverage-pin.laws { background:#f2a8d0 }
+.map-swatch.houses,.coverage-pin.houses { background:var(--navy) }
+#coverage-map { width:100%; height:25rem; border:1px solid var(--line); border-radius:.65rem; background:#f2f0f1; z-index:0 }
+.leaflet-tile-pane { filter:grayscale(1) }
+.coverage-marker { background:transparent; border:0 }
+.coverage-pins { display:flex; align-items:center; gap:2px; width:max-content; padding:3px; border:1px solid #ffffff; border-radius:999px; background:#ffffff; box-shadow:0 1px 5px #17304e55 }
+.coverage-pin { width:7px; height:7px }
+.coverage-popup { display:grid; gap:.25rem; min-width:10rem }
+.coverage-popup h3 { font-size:.95rem; margin-bottom:.15rem }
+.coverage-popup-row { display:flex; align-items:center; gap:.4rem; font-size:.82rem }
+.coverage-popup-row strong { margin-left:auto }
+.coverage-empty { max-width:15rem; padding:.45rem .6rem; border:1px solid var(--line); border-radius:.5rem; background:#fff; color:var(--navy); font-size:.8rem; box-shadow:0 1px 5px #17304e33 }
+footer { text-align:center; padding:0 .75rem }
 footer button { font:inherit; color:inherit }
+footer { width:fit-content; margin:.6rem auto 1.25rem; color:var(--muted); font-size:.78rem }
 @media(max-width:45rem) {
   .page { width:calc(100% - 1rem); margin:.5rem auto; padding:0 .7rem .7rem }
-  .layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"info" "dash" }
   .info { gap:1rem }
   .wordmark { margin:.85rem .2rem .7rem }
-  .report-frame { min-height:23rem }
+  .intro { grid-template-columns:minmax(0,1fr) 4.6rem; gap:.25rem }
+  .hero-hand { width:4.5rem }
+  .contact { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:.45rem }
+  .contact-name { flex-basis:100% }
+  #coverage-map { height:21rem }
+  .contribute-dialog { padding:.75rem }
+  .contribute-dialog iframe { height:68vh; min-height:24rem }
 }
-.contact,
-.contact.emergency,
-.contact.contact-resource {
-  display: grid;
-  justify-items: stretch;
-  gap: .45rem;
-  min-height: 0;
-  padding: .65rem 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--navy);
+/* Restore the compact mobile-first layout from the approved portal design. */
+.page { width:100%; max-width:74rem; margin:0 auto; padding:0 1rem 1rem; border:0; border-radius:0 }
+header { margin:0 -1rem; padding:.45rem 1rem; background:var(--navy); border:0 }
+.brand,.brand .accent { color:var(--white) }
+.brand { font-size:.95rem }
+.brand img { width:2.35rem; height:2.35rem }
+.languages button[aria-pressed="true"] { border-color:var(--white) }
+.wordmark { margin:1rem .45rem .8rem }
+.intro h2 { color:var(--navy) }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem }
+.info { gap:1rem }
+.help,.rights,.support-resources,.dashboard { padding:.9rem; border:1px solid var(--line); border-radius:1rem }
+.help,.rights { background:var(--help) }
+.support-resources { background:#edf4f9 }
+.support-resources summary { color:var(--navy) }
+.dashboard { background:var(--lavender) }
+.help h2,.rights h2,.support-resources h2,.dashboard h2 { font-size:1.2rem }
+.contact,.contact.emergency,.contact.contact-resource {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; justify-items:stretch;
+  gap:.25rem .65rem; min-height:0; padding:.5rem .6rem; border:1px solid var(--line);
+  border-radius:.7rem; background:var(--white); color:var(--navy); text-align:left;
 }
-
-.contact + .contact {
-  border-top: 1px solid var(--line);
+.contact-title { grid-column:1; font-size:.94rem; line-height:1.25 }
+.contact-main { grid-column:1; grid-row:1; display:grid; gap:.18rem }
+.contact-name { display:none!important }
+.contact-main { min-width:0 }
+.contact-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:.25rem .55rem }
+.contact-links a { padding:0; color:var(--magenta); font-size:.88rem }
+.contact-links a[href^="tel:"] { display:none }
+.contact-links .contact-phone { color:var(--navy); font-size:1rem; font-weight:700; text-decoration:none }
+.contact > .call-button {
+  grid-column:2; grid-row:1; display:grid; place-items:center; min-width:4rem; min-height:3rem;
+  padding:.45rem .65rem; border:0; border-radius:.6rem; background:var(--magenta); color:var(--white);
+  font-size:1rem; font-weight:750; text-decoration:none;
 }
-
-.contact-title {
-  grid-row: 1;
-  font-size: .9rem;
+.contact.emergency > .call-button { background:var(--navy) }
+.contact-links .contact-reference { color:var(--magenta); font-size:.86rem; text-decoration:underline }
+.resource-card { border-radius:.7rem }
+.coverage-panel { gap:.7rem }
+.coverage-intro { font-size:.95rem }
+.map-legend { font-size:.9rem }
+@media(max-width:45rem) {
+  .page { width:100%; margin:0 auto; padding:0 .7rem .8rem }
+  header { margin:0 -.7rem; padding:.45rem .9rem }
+  .brand { font-size:.9rem }
+  .wordmark { margin:.85rem .2rem .7rem }
+  .contact,.contact.emergency,.contact.contact-resource { display:grid; grid-template-columns:minmax(0,1fr) auto; justify-content:stretch; }
+  .contact-main { grid-column:1; grid-row:1; }
+  .contact > .call-button { grid-column:2; grid-row:1; }
+  #coverage-map { height:21rem }
 }
-
-.contact-links {
-  display: grid;
-  justify-content: stretch;
-  gap: .45rem;
-}
-
-.contact-links a[href^="tel:"] {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 3rem;
-  padding: .55rem .75rem;
-  border-radius: .6rem;
-  background: var(--magenta);
-  color: var(--white);
-  font-size: clamp(1.25rem, 5vw, 1.65rem);
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.contact.emergency .contact-links a[href^="tel:"] {
-  background: var(--navy);
-}
-
-.contact-links a:not([href^="tel:"]) {
-  justify-self: center;
-  color: var(--magenta);
-  font-size: .875rem;
-}
-
-.contact-links a[href^="tel:"]:focus-visible {
-  outline-color: var(--navy);
-}
-
-
-  
 </style>
 </head>
 <body>
 <a class="skip" href="#apoio" data-text="skip"></a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3v-3H4z M8 10h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 21V12h4v9zm7 0V7h4v14zm7 0V3h4v18z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
 <div class="page" id="inicio">
   <header>
-    <a class="brand" href="#inicio">
-      <img src="./databv_assets/logo.png" width="36" height="36" alt="">
-      <span>DATABV <span class="accent">HER CALL</span></span>
-    </a>
+    <a class="brand" href="#inicio"><img src="./databv_assets/logo.png" width="36" height="36" alt=""><span>DATABV</span></a>
     <nav class="languages" data-label="languages">
-      <button type="button" data-language="en" aria-label="English" lang="en" aria-pressed="false">
-        <svg class="flag" viewBox="0 0 39 39" aria-hidden="true">
-          <rect width="39" height="39" fill="#fff"/>
-          <path stroke="#b1283d" stroke-width="3" d="M0 1.5H39M0 7.5H39M0 13.5H39M0 19.5H39M0 25.5H39M0 31.5H39M0 37.5H39"/>
-          <path fill="#294175" d="M0 0h20v21H0z"/>
-          <path stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray=".5 3.3" d="M1.5 4h17M1.5 8h17M1.5 12h17M1.5 16h17M1.5 19h17"/>
-        </svg>
-      </button>
-      <button type="button" data-language="es" aria-label="Español" lang="es" aria-pressed="false">
-        <svg class="flag" viewBox="0 0 39 39" aria-hidden="true">
-          <path fill="#b90f28" d="M0 0h39v39H0z"/>
-          <path fill="#ffc63f" d="M0 10h39v19H0z"/>
-          <path fill="#a82943" d="M10 15h7v9l-3.5 2-3.5-2z"/>
-          <path fill="#f8e6b3" d="M12 17h3v6h-3z"/>
-        </svg>
-      </button>
-      <button type="button" data-language="pt-BR" aria-label="Português" lang="pt-BR" aria-pressed="true">
-        <svg class="flag" viewBox="0 0 39 39" aria-hidden="true">
-          <path fill="#168342" d="M0 0h39v39H0z"/>
-          <path fill="#ffdf55" d="m3 19.5 16.5-10.5L36 19.5 19.5 30z"/>
-          <circle cx="19.5" cy="19.5" r="7" fill="#22418a"/>
-          <path d="M13.3 17.7q7-.7 12.5 5.4" fill="none" stroke="#fff" stroke-width="1.6"/>
-        </svg>
-      </button>
+      <button type="button" data-language="pt-BR" aria-label="Português" lang="pt-BR" aria-pressed="true"><svg class="flag" viewBox="0 0 39 39" aria-hidden="true"><path fill="#168342" d="M0 0h39v39H0z"/><path fill="#ffdf55" d="m3 19.5 16.5-10.5L36 19.5 19.5 30z"/><circle cx="19.5" cy="19.5" r="7" fill="#22418a"/><path d="M13.3 17.7q7-.7 12.5 5.4" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>
+      <button type="button" data-language="en" aria-label="English" lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 39 39" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path stroke="#b1283d" stroke-width="3" d="M0 1.5H39M0 7.5H39M0 13.5H39M0 19.5H39M0 25.5H39M0 31.5H39M0 37.5H39"/><path fill="#294175" d="M0 0h20v21H0z"/><path stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray=".5 3.3" d="M1.5 4h17M1.5 8h17M1.5 12h17M1.5 16h17M1.5 19h17"/></svg></button>
+      <button type="button" data-language="es" aria-label="Español" lang="es" aria-pressed="false"><svg class="flag" viewBox="0 0 39 39" aria-hidden="true"><path fill="#b90f28" d="M0 0h39v39H0z"/><path fill="#ffc63f" d="M0 10h39v19H0z"/><path fill="#a82943" d="M10 15h7v9l-3.5 2-3.5-2z"/><path fill="#f8e6b3" d="M12 17h3v6h-3z"/></svg></button>
     </nav>
   </header>
-
   <h1 class="wordmark" id="portal-wordmark">HerCall</h1>
   <main class="layout">
     <div class="info">
       <section class="intro" aria-labelledby="intro-title">
-        <h2 id="intro-title" data-text="introTitle"></h2>
-        <p data-text="intro"></p>
+        <div class="intro-copy">
+          <h2 id="intro-title" data-text="introTitle"></h2>
+          <p data-text="intro"></p>
+        </div>
+        <img class="hero-hand" src="./assets/hercall-hand-heart.png" alt="" aria-hidden="true" width="256" height="320">
       </section>
-
       <section class="help" id="apoio" aria-labelledby="help-title">
         <h2 id="help-title" data-text="help"></h2>
         <label for="country" data-text="country"></label>
         <div class="select-shell"><select id="country" disabled></select></div>
         <div id="results" aria-busy="true">
-          <h3 class="question" id="question" hidden>
-            <span id="question-start"></span><span class="accent" id="country-name"></span><span>?</span>
-          </h3>
+          <h3 class="question" id="question" hidden><span id="question-start"></span><span class="accent" id="country-name"></span><span>?</span></h3>
           <p class="sr-only" id="status" role="status"></p>
           <div id="contacts" class="contacts"></div>
         </div>
         <noscript><p>Ative o JavaScript para consultar os canais de ajuda.</p></noscript>
       </section>
-
-      <section class="rights" id="direitos" aria-labelledby="rights-title" hidden>
-        <h2 id="rights-title" data-text="rights"></h2>
-        <p data-text="rightsIntro"></p>
-        <details id="rights-details">
-          <summary>
-            <span class="closed-label" data-text="show"></span>
-            <span class="open-label" data-text="hide"></span>
-          </summary>
+      <section class="rights" id="direitos" hidden>
+        <details class="accordion" id="rights-details">
+          <summary data-text="rightsMenu"></summary>
+          <p data-text="rightsIntro"></p>
           <div id="references"></div>
         </details>
       </section>
-
-      <button type="button" class="contribute" disabled data-text="contribute"></button>
+      <section class="support-resources" id="casas" hidden>
+        <details class="accordion" id="resources-details">
+          <summary data-text="shelters"></summary>
+          <p data-text="sheltersIntro"></p>
+          <div id="resource-cards" class="contacts"></div>
+        </details>
+      </section>
     </div>
-
-    <section class="dashboard" aria-labelledby="dash-title">
-      <h2 id="dash-title" data-text="introTitle"></h2>
-      <div id="report">
-        <p class="dash-note" data-text="preview"></p>
-      </div>
+    <section class="dashboard" aria-labelledby="coverage-title">
+      <section class="coverage-panel" aria-labelledby="coverage-title">
+        <h2 id="coverage-title" data-text="mapTitle"></h2>
+        <p class="coverage-intro" data-text="mapIntro"></p>
+        <div class="map-legend" data-label="mapLegend">
+          <span class="map-legend-item"><i class="map-swatch contacts"></i><span data-text="mapContacts"></span></span>
+          <span class="map-legend-item"><i class="map-swatch laws"></i><span data-text="mapLaws"></span></span>
+          <span class="map-legend-item"><i class="map-swatch houses"></i><span data-text="mapHouses"></span></span>
+        </div>
+        <div id="coverage-map" role="application" data-label="mapAria"></div>
+      </section>
     </section>
+    <button type="button" class="contribute" id="contribute-button" data-text="contribute" aria-haspopup="dialog" aria-controls="contribute-dialog"></button>
+    <dialog class="contribute-dialog" id="contribute-dialog" aria-labelledby="form-title">
+      <div class="contribute-dialog-header">
+        <h2 id="form-title" data-text="formTitle"></h2>
+        <button type="button" class="dialog-close" id="close-form" data-label="dialogClose">×</button>
+      </div>
+      <p class="form-intro" data-text="formIntro"></p>
+      <iframe id="helpus-form" title="HelpUs contribution form" src="https://docs.google.com/forms/d/e/1FAIpQLSffW4usgCcZy94GFTo06JcTgGOs-omOuvxz0wXELq_f4nvjeQ/viewform?embedded=true" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="form-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSffW4usgCcZy94GFTo06JcTgGOs-omOuvxz0wXELq_f4nvjeQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" data-text="formFallback"></a></p>
+    </dialog>
   </main>
 </div>
-
 <footer>
   <p>DataBV Product © 2026</p>
   <button id="analytics-preference" type="button" hidden></button>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const config = {
   countriesUrl: "./data/hercall.json",
@@ -236,60 +262,79 @@ const config = {
     en: { src: "./assets/hercall_logo.png", alt: "HerCall" },
     es: { src: "./assets/hercall_logo_esp.png", alt: "Llamada de ellas" }
   },
-  defaultPowerBiEmbedUrl: "https://app.powerbi.com/view?r=eyJrIjoiZWQ5MTkxNTktZjExNC00ODA2LTgzYmMtMDQ5MTNhMTUzNmM5IiwidCI6IjU3NWY4MjQ5LWM0ZmUtNGVhNy04NzQ5LTI0MmU3OGRlZWYwZCJ9",
-  powerBiEmbedUrls: { "pt-BR": "", en: "", es: "" },
-  ga4MeasurementId: "",
-  analyticsHostname: "databv.services"
+  ga4MeasurementIds: ["G-X244BE1875", "G-JMB74WKT5M"],
+  analyticsHostname: "hercall.infoclick.app"
 };
 
 const translations = {
   "pt-BR": {
     title: "Dados e apoio", skip: "Ir para os canais de ajuda", languages: "Idioma",
     introTitle: "Violência contra a mulher",
-    intro: "A violência contra a mulher pode assumir diferentes formas e afetar a segurança, a saúde e a autonomia. Explore os dados para entender o problema.",
+    mapTitle: "Cobertura global de apoio HerCall",
+    mapIntro: "Os pontos mostram países com contatos, leis ou casas de acolhimento cadastrados. Selecione um ponto para consultar os totais e ver as informações daquele país.",
+    mapContacts: "Contatos telefônicos", mapLaws: "Leis", mapHouses: "Casas de acolhimento",
+    mapUnavailable: "Não foi possível carregar o mapa.", mapLegend: "Legenda do mapa", mapAria: "Mapa de cobertura de apoio HerCall",
+    intro: "A violência contra a mulher pode assumir diferentes formas. Nos links abaixo, você encontra apoio e informações para se proteger.",
     help: "Encontre ajuda", country: "Em que país você está?", question: "Seu país é ",
-    call: "Ligue", emergency: "Emergência", rights: "Direitos e proteção",
+    call: "Ligar", emergency: "Emergência", supportType: "Apoio", emergencyType: "Emergência", shelterType: "Abrigo e acolhimento",
+    mapNoCoverage: "Os dados de cobertura ainda não foram carregados.", rightsMenu: "Leis e legislação",
     rightsIntro: "Legislação e canais oficiais do país selecionado.",
-    show: "Consultar informações", hide: "Ocultar informações", law: "Ver ficha na ONU Mulheres",
-    network: "Consultar a rede de atendimento", preview: "O painel ainda não está disponível neste idioma.",
-    report: "Painel HerCall no Power BI", openReport: "Abrir no Power BI", loading: "Carregando países…",
+    law: "Ver ficha na ONU Mulheres",
+    network: "Consultar a rede de atendimento", sheltersIntro: "Casas de acolhimento e serviços de proteção cadastrados para este país.",
+    loading: "Carregando países…",
     unavailable: "Não foi possível carregar os contatos. Recarregue a página para tentar novamente.",
     emptyContacts: "Canais de apoio ainda não cadastrados.", emptyRights: "Informações oficiais ainda não cadastradas.",
-    contribute: "Contribua com mais informações", site: "Abrir site", source: "Ver referência",
-    analyticsOn: "Permitir estatísticas de uso", analyticsOff: "Desativar estatísticas de uso",
-    updated: "Canais de apoio atualizados para "
+    emptyShelters: "Nenhuma casa de acolhimento cadastrada para este país.",
+    contribute: "Contribua com mais informações", site: "Abrir site", source: "Ver referência", analyticsOn: "Permitir estatísticas de uso", analyticsOff: "Desativar estatísticas de uso",
+    updated: "Canais de apoio atualizados para ", contactList: "Contatos oficiais", shelters: "Abrigo e acolhimento",
+    address: "Endereço", maps: "Abrir no Maps", uber: "Abrir no Uber", hours: "Atendimento", resourceSource: "Fonte da informação",
+    formTitle: "Contribua com informações", formIntro: "Envie informações para ajudar a manter os canais de apoio atualizados.", formFallback: "Se o formulário não carregar, abra-o em uma nova aba.", dialogClose: "Fechar formulário"
   },
   en: {
     title: "Data and support", skip: "Skip to support", languages: "Language",
     introTitle: "Violence against women",
-    intro: "Violence against women can take many forms and affect their safety, health, and autonomy. Explore the data to understand the issue.",
+    mapTitle: "Global HerCall support coverage",
+    mapIntro: "The points show countries with listed contacts, laws, or shelters. Select a point to see the totals and that country's support information.",
+    mapContacts: "Phone contacts", mapLaws: "Laws", mapHouses: "Shelters",
+    mapUnavailable: "The map could not be loaded.", mapLegend: "Map legend", mapAria: "HerCall support coverage map",
+    intro: "Violence against women can take many forms. Use the links below to find support and information to help protect yourself.",
     help: "Find support", country: "Which country are you in?", question: "Are you in ",
-    call: "Call", emergency: "Emergency", rights: "Rights and protection",
+    call: "Call", emergency: "Emergency", supportType: "Support", emergencyType: "Emergency", shelterType: "Shelter and safe house",
+    mapNoCoverage: "Coverage data has not been loaded yet.", rightsMenu: "Laws and legislation",
     rightsIntro: "Laws and official resources for the selected country.",
-    show: "View information", hide: "Hide information", law: "View UN Women record",
-    network: "View the support network", preview: "The dashboard is not yet available in this language.",
-    report: "HerCall Power BI dashboard", openReport: "Open in Power BI", loading: "Loading countries…",
+    law: "View UN Women record",
+    network: "View the support network", sheltersIntro: "Shelters and protection services listed for this country.",
+    loading: "Loading countries…",
     unavailable: "We couldn't load the contacts. Reload the page to try again.",
     emptyContacts: "Support contacts have not been added yet.", emptyRights: "Official information has not been added yet.",
-    contribute: "Contribute more information", site: "Open website", source: "View reference",
-    analyticsOn: "Allow usage analytics", analyticsOff: "Disable usage analytics",
-    updated: "Support contacts updated for "
+    emptyShelters: "No shelters have been added for this country.",
+    contribute: "Contribute more information", site: "Open website", source: "View reference", analyticsOn: "Allow usage analytics", analyticsOff: "Disable usage analytics",
+    updated: "Support contacts updated for ", contactList: "Official contacts", shelters: "Shelter and safe house",
+    address: "Address", maps: "Open in Maps", uber: "Open in Uber", hours: "Operating hours", resourceSource: "Information source",
+    formTitle: "Contribute information", formIntro: "Share information to help keep support resources up to date.", formFallback: "If the form does not load, open it in a new tab.", dialogClose: "Close form"
   },
   es: {
     title: "Datos y apoyo", skip: "Ir a los canales de ayuda", languages: "Idioma",
     introTitle: "Violencia contra las mujeres",
-    intro: "La violencia contra las mujeres puede adoptar distintas formas y afectar su seguridad, su salud y su autonomía. Explora los datos para entender el problema.",
+    mapTitle: "Cobertura global de apoyo de HerCall",
+    mapIntro: "Los puntos muestran países con contactos, leyes o refugios registrados. Selecciona uno para ver los totales y la información de apoyo de ese país.",
+    mapContacts: "Contactos telefónicos", mapLaws: "Leyes", mapHouses: "Refugios",
+    mapUnavailable: "No se pudo cargar el mapa.", mapLegend: "Leyenda del mapa", mapAria: "Mapa de cobertura de apoyo de HerCall",
+    intro: "La violencia contra las mujeres puede adoptar distintas formas. En los enlaces encontrarás apoyo e información para protegerte.",
     help: "Encuentra ayuda", country: "¿En qué país estás?", question: "¿Estás en ",
-    call: "Llama al", emergency: "Emergencias", rights: "Derechos y protección",
+    call: "Llamar", emergency: "Emergencias", supportType: "Apoyo", emergencyType: "Emergencias", shelterType: "Refugio y acogida",
+    mapNoCoverage: "Aún no se han cargado los datos de cobertura.", rightsMenu: "Leyes y legislación",
     rightsIntro: "Legislación y recursos oficiales del país seleccionado.",
-    show: "Consultar información", hide: "Ocultar información", law: "Ver ficha en ONU Mujeres",
-    network: "Consultar la red de atención", preview: "El panel aún no está disponible en este idioma.",
-    report: "Panel de HerCall en Power BI", openReport: "Abrir en Power BI", loading: "Cargando países…",
+    law: "Ver ficha en ONU Mujeres",
+    network: "Consultar la red de atención", sheltersIntro: "Refugios y servicios de protección registrados para este país.",
+    loading: "Cargando países…",
     unavailable: "No se pudieron cargar los contactos. Vuelve a cargar la página para intentarlo de nuevo.",
     emptyContacts: "Todavía no hay contactos de apoyo registrados.", emptyRights: "Todavía no hay información oficial registrada.",
-    contribute: "Aporta más información", site: "Abrir sitio web", source: "Ver referencia",
-    analyticsOn: "Permitir estadísticas de uso", analyticsOff: "Desactivar estadísticas de uso",
-    updated: "Contactos de apoyo actualizados para "
+    emptyShelters: "Todavía no hay refugios registrados para este país.",
+    contribute: "Aporta más información", site: "Abrir sitio web", source: "Ver referencia", analyticsOn: "Permitir estadísticas de uso", analyticsOff: "Desactivar estadísticas de uso",
+    updated: "Contactos de apoyo actualizados para ", contactList: "Contactos oficiales", shelters: "Refugio y acogida",
+    address: "Dirección", maps: "Abrir en Maps", uber: "Abrir en Uber", hours: "Horario de atención", resourceSource: "Fuente de la información",
+    formTitle: "Aporta información", formIntro: "Comparte información para ayudar a mantener actualizados los recursos de apoyo.", formFallback: "Si el formulario no carga, ábrelo en una nueva pestaña.", dialogClose: "Cerrar formulario"
   }
 };
 
@@ -297,18 +342,23 @@ const select = document.querySelector("#country");
 const question = document.querySelector("#question");
 const contacts = document.querySelector("#contacts");
 const rights = document.querySelector("#direitos");
-const details = document.querySelector("#rights-details");
+const shelters = document.querySelector("#casas");
+const rightsDetails = document.querySelector("#rights-details");
+const sheltersDetails = document.querySelector("#resources-details");
 const references = document.querySelector("#references");
+const resourceCards = document.querySelector("#resource-cards");
 const status = document.querySelector("#status");
-const report = document.querySelector("#report");
-const reportPreview = [...report.childNodes];
 const languageButtons = document.querySelectorAll("[data-language]");
 const textNodes = [...document.querySelectorAll("[data-text]")];
 
 let language = "pt-BR";
 let countries = [];
 let failed = false;
-let currentReport = null;
+let coverageMap = null;
+let coverageLayer = null;
+let coverageEmptyNotice = null;
+let mapObserver = null;
+let mapReadyToRender = false;
 
 function localized(value) {
   return typeof value === "string" ? value : value?.[language] ?? value?.["pt-BR"] ?? "";
@@ -321,19 +371,9 @@ function element(tag, className, content) {
   return node;
 }
 
-function parseUrl(value) {
-  if (!value) return null;
-  try {
-    return new URL(value);
-  } catch {
-    return null;
-  }
-}
-
 function externalLink(value, label, className = "") {
   const url = parseUrl(value);
   if (url?.protocol !== "https:") return null;
-
   const link = element("a", className, label);
   link.href = url.href;
   link.target = "_blank";
@@ -341,134 +381,268 @@ function externalLink(value, label, className = "") {
   return link;
 }
 
+function parseUrl(value) {
+  if (!value) return null;
+  try { return new URL(value); } catch { return null; }
+}
+
 function contactButton(contact, copy, excludedNumbers = new Set()) {
-  const card = element("article", contact.emergency ? "contact emergency" : "contact");
+  const isEmergency = /(^|\D)190(\D|$)/.test(String(contact.phone ?? ""))
+    || Boolean(contact.emergency)
+    || /emergency|police|emergencia|polic[ií]a/i.test(String(contact.category ?? ""));
+  const card = element("article", isEmergency ? "contact emergency" : "contact");
+  const main = element("div", "contact-main");
   const actions = element("div", "contact-links");
-  const phones = String(contact.phone ?? "").trim()
-    .split(/\s*(?:\bor\b|\bou\b|\bo\b|[;\n])\s*/i)
-    .filter(Boolean);
-
-  let canCall = false;
-
-  for (const label of phones) {
-    const number = label.replace(/^.*\((\+?\d[\d .-]+)\)\s*$/, "$1");
-    const digits = number.replace(/\D/g, "");
-    const localAreaSlash = /^\d{3,5}\/\d[\d .-]+$/.test(number);
-
-    const canDial = (/^\+?\d[\d ().–-]*$/.test(number) || localAreaSlash)
-      && !/^\+.*\(0\)/.test(number)
-      && digits.length >= 3
-      && digits.length <= 15;
-
-    if (!canDial) {
-      actions.append(element("span", "", label));
-      continue;
+  const phone = contact.phone?.trim();
+  const name = localized(contact.org_name);
+  let dialablePhone = "";
+  if (phone && /^\+?\d[\d ().-]*$/.test(phone)) {
+    const digits = (phone.startsWith("+") ? "+" : "") + phone.replace(/\D/g, "");
+    if (!excludedNumbers.has(digits)) {
+      actions.append(element("span", "contact-phone", phone));
+      dialablePhone = phone;
     }
-
-    const dial = (number.startsWith("+") ? "+" : "") + digits;
-    if (excludedNumbers.has(dial)) continue;
-
-    const action = contact.emergency ? copy.emergency : copy.call;
-    const display = /^[+\d][\d\s()./–-]*$/.test(label) ? label : number;
-    const link = element("a", "", display);
-    link.setAttribute("aria-label", action + " " + display);
-    link.href = "tel:" + dial;
-    actions.append(link);
-    canCall = true;
+  } else if (phone) {
+    actions.append(element("span", "", phone));
   }
-
-  const site = externalLink(contact.url, contact.official ? copy.source : copy.site);
+  const site = externalLink(contact.url, contact.official ? copy.source : copy.site, "contact-reference");
   if (site) actions.append(site);
   if (!actions.childElementCount) return null;
+  main.append(element("span", "contact-title", name || categoryLabel(contact.category, copy)), actions);
+  card.append(main);
+  if (dialablePhone) {
+    const link = element("a", "call-button", isEmergency ? copy.emergency : copy.call);
+    link.setAttribute("aria-label", `${isEmergency ? copy.emergency : copy.call} ${dialablePhone}`);
+    link.href = "tel:" + dialablePhone.replace(/[^\d+]/g, "");
+    card.append(link);
+  }
+  return card;
+}
 
-  if (!canCall) card.classList.add("contact-resource");
-  card.append(
-    element("span", "contact-title", contact.org_name || contact.category),
-    actions
-  );
+function categoryLabel(value, copy) {
+  const category = String(value ?? "").trim().toLowerCase();
+  if (/shelter|safe house|ref[uú]gio|abrigo|casa de acolhimento/.test(category)) return copy.shelterType;
+  if (/emergency|police|emerg[eê]ncia|pol[ií]cia/.test(category)) return copy.emergencyType;
+  if (/support|apoio|atendimento/.test(category)) return copy.supportType;
+  return value ?? "";
+}
+
+function supportResourceCard(resource, copy) {
+  const card = element("article", "resource-card");
+  card.append(element("h4", "", localized(resource.service_name) || categoryLabel(resource.information_type, copy) || copy.shelters));
+  if (resource.information_type) card.append(element("p", "resource-type", categoryLabel(resource.information_type, copy)));
+
+  const description = localized(resource.description);
+  if (description) card.append(element("p", "", description));
+
+  const phone = resource.phone?.trim();
+  if (phone) {
+    const line = element("p", "");
+    line.append(document.createTextNode(copy.call + ": "));
+    if (/^\+?\d[\d ().-]*$/.test(phone)) {
+      const link = element("a", "", phone);
+      link.href = "tel:" + phone.replace(/[^\d+]/g, "");
+      line.append(link);
+    } else {
+      line.append(document.createTextNode(phone));
+    }
+    card.append(line);
+  }
+
+  const address = localized(resource.address).trim();
+  if (address) {
+    const line = element("p", "");
+    line.append(document.createTextNode(copy.address + ": "));
+    const mapAddress = externalLink("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address), address);
+    if (mapAddress) line.append(mapAddress);
+    else line.append(document.createTextNode(address));
+    card.append(line);
+
+    const addressLinks = element("div", "address-links");
+    const mapsLink = externalLink("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address), copy.maps);
+    const uberQuery = new URLSearchParams({ action: "setPickup", "dropoff[formatted_address]": address });
+    const uberLink = externalLink("https://m.uber.com/ul/?" + uberQuery.toString(), copy.uber);
+    if (mapsLink) addressLinks.append(mapsLink);
+    if (uberLink) addressLinks.append(uberLink);
+    if (addressLinks.childElementCount) card.append(addressLinks);
+  }
+  const hours = localized(resource.operating_hours);
+  if (hours) card.append(element("p", "", copy.hours + ": " + hours));
+
+  const links = element("div", "contact-links");
+  const website = externalLink(resource.website, copy.site);
+  const source = externalLink(resource.information_source, copy.resourceSource);
+  if (website) links.append(website);
+  if (source && source.href !== website?.href) links.append(source);
+  if (links.childElementCount) card.append(links);
   return card;
 }
 
 function resourceRow(resource, copy) {
   const row = element("div", "reference");
-  row.append(element("h3", "", resource.title));
-
+  row.append(element("h3", "", localized(resource.title)));
   if (resource.start_year != null) {
-    const years = [resource.start_year, resource.end_year].filter(
-      (year, index, values) => year != null && values.indexOf(year) === index
-    );
+    const years = [resource.start_year, resource.end_year].filter((year, index, values) =>
+      year != null && values.indexOf(year) === index);
     row.append(element("p", "", years.join("–")));
   }
-
   const record = externalLink(resource.record_url, copy.law);
   const reference = externalLink(resource.reference_url, copy.source);
-
   if (record) row.append(record);
   if (reference && reference.href !== record?.href) {
     if (record) row.append(document.createElement("br"));
     row.append(reference);
   }
-
   return row;
 }
 
 function renderCountry(announce = false) {
   const copy = translations[language];
   const country = countries.find(item => item.code === select.value);
-
   question.hidden = !country;
   rights.hidden = !country;
+  shelters.hidden = !country;
   status.className = failed ? "status" : "sr-only";
   status.textContent = failed ? copy.unavailable : "";
-  if (!country) return;
 
+  if (!country) return;
   const name = localized(country.name);
-  document.querySelector("#question-start").textContent = copy.question;
+  const prefix = copy.question;
+  document.querySelector("#question-start").textContent = prefix;
   document.querySelector("#country-name").textContent = name;
 
   const officialSource = "https://www.gov.br/mulheres/pt-br/assuntos/ligue180";
   const officialContacts = country.code === "BR" ? [
     {
-      org_name: "Polícia Militar",
-      phone: "190",
-      emergency: true,
-      official: true,
-      url: officialSource
+      org_name: { "pt-BR": "Polícia Militar", en: "Military Police", es: "Policía Militar" },
+      phone: "190", emergency: true, official: true, url: officialSource
     },
     {
-      org_name: "Central de Atendimento à Mulher",
-      phone: "180",
-      official: true,
-      url: officialSource
+      org_name: { "pt-BR": "Central de Atendimento à Mulher", en: "Women's Support Helpline", es: "Línea de Atención a la Mujer" },
+      phone: "180", official: true, url: officialSource
     }
   ] : [];
-
   const officialNumbers = new Set(officialContacts.map(contact => contact.phone));
   const buttons = [
     ...officialContacts.map(contact => contactButton(contact, copy)),
-    ...(country.contacts ?? []).map(contact => contactButton(contact, copy, officialNumbers))
+    ...country.contacts.map(contact => contactButton(contact, copy, officialNumbers))
   ].filter(Boolean);
-
-  const resources = (country.laws ?? []).map(resource => resourceRow(resource, copy));
+  const lawRows = country.laws.map(resource => resourceRow(resource, copy));
+  const shelterCards = (country.resources || []).map(resource => supportResourceCard(resource, copy));
   const directory = externalLink(country.help_url, copy.network + " · NO MORE");
-
-  contacts.replaceChildren(
-    ...(buttons.length ? buttons : [element("p", "status", copy.emptyContacts)])
-  );
+  contacts.replaceChildren(...(buttons.length ? buttons : [element("p", "status", copy.emptyContacts)]));
   if (directory) contacts.append(directory);
-
-  references.replaceChildren(
-    ...(resources.length ? resources : [element("p", "", copy.emptyRights)])
-  );
-
+  references.replaceChildren(...(lawRows.length ? lawRows : [element("p", "", copy.emptyRights)]));
+  resourceCards.replaceChildren(...(shelterCards.length ? shelterCards : [element("p", "", copy.emptyShelters)]));
   if (announce) status.textContent = copy.updated + name + ".";
 }
 
+function renderCoverageMap(copy) {
+  const mapElement = document.querySelector("#coverage-map");
+  if (!mapElement) return;
+  if (!window.L) {
+    mapElement.textContent = copy.mapUnavailable;
+    return;
+  }
+  if (!countries.length) return;
 
+  if (!coverageMap && !mapReadyToRender && "IntersectionObserver" in window) {
+    if (!mapObserver) {
+      mapObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        mapObserver.disconnect();
+        mapObserver = null;
+        mapReadyToRender = true;
+        renderCoverageMap(translations[language]);
+      }, { rootMargin: "180px" });
+      mapObserver.observe(mapElement);
+    }
+    return;
+  }
 
-  
+  if (!coverageMap) {
+    coverageMap = L.map(mapElement, {
+      minZoom: 1,
+      maxZoom: 18,
+      worldCopyJump: true,
+      scrollWheelZoom: false
+    }).setView([18, 0], 2);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(coverageMap);
+    coverageLayer = L.layerGroup().addTo(coverageMap);
+  }
+
+  coverageLayer.clearLayers();
+  coverageEmptyNotice?.remove();
+  coverageEmptyNotice = null;
+  const number = new Intl.NumberFormat(language);
+  const categories = [
+    { key: "total_contacts", css: "contacts", label: copy.mapContacts },
+    { key: "total_laws", css: "laws", label: copy.mapLaws },
+    { key: "total_houses", css: "houses", label: copy.mapHouses }
+  ];
+
+  countries.forEach(country => {
+    const coverage = country.coverage;
+    if (!coverage) return;
+    const latitude = Number(coverage.latitude);
+    const longitude = Number(coverage.longitude);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
+    const values = categories.map(category => ({ ...category, count: Number(coverage[category.key]) || 0 }));
+    const visible = values.filter(category => category.count > 0);
+    if (!visible.length) return;
+
+    const iconDots = visible.map(category => `<i class="coverage-pin ${category.css}"></i>`).join("");
+    const icon = L.divIcon({
+      className: "coverage-marker",
+      html: `<span class="coverage-pins">${iconDots}</span>`,
+      iconSize: [34, 18],
+      iconAnchor: [17, 9]
+    });
+    const marker = L.marker([latitude, longitude], { icon }).addTo(coverageLayer);
+
+    const popup = document.createElement("div");
+    popup.className = "coverage-popup";
+    popup.append(element("h3", "", localized(country.name)));
+    values.forEach(category => {
+      const row = element("div", "coverage-popup-row");
+      const swatch = element("i", `map-swatch ${category.css}`);
+      const label = element("span", "", category.label);
+      const count = element("strong", "", number.format(category.count));
+      row.append(swatch, label, count);
+      popup.append(row);
+    });
+    marker.bindPopup(popup);
+    marker.on("click", () => {
+      if (select.value !== country.code) {
+        select.value = country.code;
+        select.dispatchEvent(new Event("change"));
+      }
+    });
+  });
+
+  if (!coverageLayer.getLayers().length) {
+    coverageEmptyNotice = L.control({ position: "bottomleft" });
+    coverageEmptyNotice.onAdd = () => {
+      const notice = L.DomUtil.create("div", "coverage-empty");
+      notice.textContent = copy.mapNoCoverage;
+      return notice;
+    };
+    coverageEmptyNotice.addTo(coverageMap);
+  }
+  window.setTimeout(() => coverageMap.invalidateSize(), 0);
+}
 
 let renderedLogoLanguage;
+
+function setLanguage(nextLanguage) {
+  if (!Object.hasOwn(translations, nextLanguage)) return;
+  language = nextLanguage;
+  try { localStorage.setItem("hercall-language", language); } catch {}
+  renderLanguage();
+}
 
 function renderLogo() {
   if (language === renderedLogoLanguage) return;
@@ -488,52 +662,17 @@ function renderLogo() {
   image.src = logo.src;
 }
 
-function renderReport(copy) {
-  const embed = parseUrl(config.powerBiEmbedUrls[language] || config.defaultPowerBiEmbedUrl);
-  const url = embed?.origin === "https://app.powerbi.com" ? embed.href : null;
-
-  if (url === currentReport) {
-    if (url) {
-      report.querySelector("iframe").title = copy.report;
-      report.querySelector(".report-external").textContent = copy.openReport;
-    }
-    return;
-  }
-
-  currentReport = url;
-  if (!url) {
-    report.replaceChildren(...reportPreview);
-    return;
-  }
-
-  const frame = element("iframe", "report-frame");
-  frame.title = copy.report;
-  frame.src = url;
-  frame.allowFullscreen = true;
-  frame.loading = "lazy";
-
-  const link = element("a", "report-external", copy.openReport);
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  report.replaceChildren(frame, link);
-}
-
 function renderLanguage() {
   const copy = translations[language];
   const selected = select.value;
   document.documentElement.lang = language;
   document.title = "HerCall | " + copy.title;
-
-  textNodes.forEach(node => {
-    node.textContent = copy[node.dataset.text];
-  });
+  document.querySelector("#helpus-form").title = copy.formTitle;
+  textNodes.forEach(node => { node.textContent = copy[node.dataset.text]; });
   document.querySelectorAll("[data-label]").forEach(node => {
     node.setAttribute("aria-label", copy[node.dataset.label]);
   });
-  languageButtons.forEach(button => {
-    button.setAttribute("aria-pressed", String(button.dataset.language === language));
-  });
+  languageButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
 
   if (countries.length) {
     const collator = new Intl.Collator(language);
@@ -544,10 +683,9 @@ function renderLanguage() {
   } else {
     select.replaceChildren(new Option(failed ? "—" : copy.loading, ""));
   }
-
   renderCountry();
+  renderCoverageMap(copy);
   renderLogo();
-  renderReport(copy);
   renderAnalyticsPreference(copy);
 }
 
@@ -573,8 +711,9 @@ async function initialize() {
 }
 
 const analyticsPreference = document.querySelector("#analytics-preference");
-const analyticsId = config.ga4MeasurementId;
-const analyticsAvailable = /^G-[A-Z0-9]+$/.test(analyticsId)
+const analyticsIds = config.ga4MeasurementIds;
+const analyticsAvailable = Array.isArray(analyticsIds) && analyticsIds.length > 0
+  && analyticsIds.every(id => /^G-[A-Z0-9]+$/.test(id))
   && location.hostname === config.analyticsHostname;
 let analyticsAllowed = false;
 let analyticsStarted = false;
@@ -587,59 +726,59 @@ function renderAnalyticsPreference(copy) {
 function startAnalytics() {
   if (!analyticsAvailable || !analyticsAllowed || analyticsStarted) return;
   analyticsStarted = true;
-
   const script = document.createElement("script");
   script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsIds[0];
   window.dataLayer = window.dataLayer || [];
-
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
-
+  function gtag() { window.dataLayer.push(arguments); }
   gtag("js", new Date());
-  gtag("config", analyticsId, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-  gtag("event", "page_view", {
-    page_location: location.origin + location.pathname,
-    page_referrer: "",
-    page_title: "HerCall"
+  analyticsIds.forEach(id => {
+    gtag("config", id, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    gtag("event", "page_view", {
+      send_to: id,
+      page_location: location.origin + location.pathname,
+      page_referrer: "",
+      page_title: "HerCall"
+    });
   });
   document.head.append(script);
 }
 
 if (analyticsAvailable) {
-  try {
-    analyticsAllowed = localStorage.getItem("hercall-analytics") === "yes";
-  } catch {}
-
-  window["ga-disable-" + analyticsId] = !analyticsAllowed;
+  try { analyticsAllowed = localStorage.getItem("hercall-analytics") === "yes"; } catch {}
+  analyticsIds.forEach(id => { window["ga-disable-" + id] = !analyticsAllowed; });
   startAnalytics();
-
   analyticsPreference.addEventListener("click", () => {
     analyticsAllowed = !analyticsAllowed;
-    window["ga-disable-" + analyticsId] = !analyticsAllowed;
-    try {
-      localStorage.setItem("hercall-analytics", analyticsAllowed ? "yes" : "no");
-    } catch {}
+    analyticsIds.forEach(id => { window["ga-disable-" + id] = !analyticsAllowed; });
+    try { localStorage.setItem("hercall-analytics", analyticsAllowed ? "yes" : "no"); } catch {}
     startAnalytics();
     renderAnalyticsPreference(translations[language]);
   });
 }
 
-languageButtons.forEach(button => button.addEventListener("click", () => {
-  language = button.dataset.language;
-  renderLanguage();
-}));
-
-select.addEventListener("change", () => {
-  details.open = false;
-  renderCountry(true);
+const contributeButton = document.querySelector("#contribute-button");
+const contributeDialog = document.querySelector("#contribute-dialog");
+document.querySelector("#close-form").addEventListener("click", () => contributeDialog.close());
+contributeButton.addEventListener("click", () => contributeDialog.showModal());
+contributeDialog.addEventListener("click", event => {
+  if (event.target === contributeDialog) contributeDialog.close();
 });
 
+try {
+  const savedLanguage = localStorage.getItem("hercall-language");
+  if (Object.hasOwn(translations, savedLanguage)) language = savedLanguage;
+} catch {}
+languageButtons.forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+select.addEventListener("change", () => {
+  rightsDetails.open = false;
+  sheltersDetails.open = false;
+  renderCountry(true);
+});
 initialize();
 </script>
 </body>
