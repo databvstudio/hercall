@@ -1,9 +1,11 @@
 
 # HerCall — Portal Data Pipeline (MVP)
 
-![Banner HerCall](./data/Banner%20HerCall_%20apoio%20para%20mulheres.png)
+![Banner HerCall](./Banner%20HerCall_%20apoio%20para%20mulheres.png)
 
 HerCall is a multilingual portal that brings together support contacts, laws, and assistance resources organized by country. This document describes only the data pipeline that powers the **portal MVP**.
+
+
 
 
 
@@ -17,7 +19,7 @@ HerCall is a multilingual portal that brings together support contacts, laws, an
 
 Collection, review, and translation may still involve manual steps. The diagram shows the logical design of the MVP; the export and publishing automation must be validated before the full end-to-end pipeline can be considered operational.
 
-![HerCall portal data pipeline](./data/hercall-data-pipeline-en.svg)
+![HerCall portal data pipeline](./hercall-data-pipeline-en.svg)
 
 ## BigQuery tables
 
