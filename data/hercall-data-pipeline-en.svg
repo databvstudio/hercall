@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">HerCall portal data pipeline</title>
+  <desc id="desc">MVP flow from public directories and community submissions through preparation in BigQuery to the JSON export and multilingual website.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#557087"/></marker>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 32px Arial,sans-serif;fill:#17304e}.subtitle{font:16px Arial,sans-serif;fill:#536a7e}
+      .head{font:700 18px Arial,sans-serif;fill:#17304e}.body{font:14px Arial,sans-serif;fill:#354b61}.small{font:12px Arial,sans-serif;fill:#536a7e}
+      .box{fill:#fff;stroke:#c8d5e1;stroke-width:2;rx:14}.source{fill:#fff0f6;stroke:#d985ad}.stage{fill:#eaf2f8;stroke:#8eacc3}.data{fill:#17304e;stroke:#17304e}.out{fill:#edf7f3;stroke:#8bbca8}.white{fill:#fff}.arrow{fill:none;stroke:#557087;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="780"/>
+  <text x="60" y="64" class="title">HerCall | Portal Data Pipeline</text>
+  <text x="60" y="94" class="subtitle">MVP · support contacts, laws, and assistance resources by country</text>
+
+  <rect x="60" y="132" width="1080" height="190" rx="18" fill="#fff" stroke="#d6e0e9" stroke-width="2"/>
+  <text x="84" y="164" class="head">1 · Data sources</text>
+  <rect x="84" y="184" width="310" height="112" class="box source"/>
+  <text x="104" y="214" class="head">Service directories</text>
+  <text x="104" y="242" class="body">NO MORE · WAVE</text>
+  <text x="104" y="270" class="small">Contacts, shelters, and local resources</text>
+  <rect x="445" y="184" width="310" height="112" class="box source"/>
+  <text x="465" y="214" class="head">Laws database</text>
+  <text x="465" y="242" class="body">UN Women</text>
+  <text x="465" y="270" class="small">Laws and measures by country</text>
+  <rect x="806" y="184" width="310" height="112" class="box source"/>
+  <text x="826" y="214" class="head">Community submissions</text>
+  <text x="826" y="242" class="body">Help Us form</text>
+  <text x="826" y="270" class="small">Suggestions reviewed before publication</text>
+
+  <path d="M239 322 V352 H600" class="arrow"/><path d="M600 322 V352" class="arrow"/><path d="M961 322 V352 H600" class="arrow"/>
+  <rect x="300" y="364" width="600" height="108" class="box stage"/>
+  <text x="600" y="397" text-anchor="middle" class="head">2 · Preparation and translation</text>
+  <text x="600" y="426" text-anchor="middle" class="body">Python / notebooks · validation · ISO codes · deduplication</text>
+  <text x="600" y="450" text-anchor="middle" class="body">submission review · translations in PT / EN / ES</text>
+
+  <path d="M600 472 V510" class="arrow"/>
+  <rect x="240" y="522" width="720" height="108" class="box data"/>
+  <text x="600" y="557" text-anchor="middle" class="head white">3 · BigQuery | hercall dataset</text>
+  <text x="600" y="586" text-anchor="middle" class="body white">Country reference · contacts · laws · shelters · additional resources</text>
+  <text x="600" y="610" text-anchor="middle" class="small white">Internal tables are separate from publication-ready tables</text>
+
+  <path d="M600 630 V668" class="arrow"/>
+  <rect x="300" y="680" width="600" height="76" class="box out"/>
+  <text x="600" y="710" text-anchor="middle" class="head">4 · Export and portal</text>
+  <text x="600" y="736" text-anchor="middle" class="body">Python script → data/hercall.json → multilingual website</text>
+  <text x="600" y="775" text-anchor="middle" class="small">Some steps are manual; end-to-end automation depends on validating export and publishing.</text>
+</svg>
