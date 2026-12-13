@@ -1,13 +1,12 @@
 
 # HerCall — Portal Data Pipeline (MVP)
 
-![Banner HerCall](./Banner%20HerCall_%20apoio%20para%20mulheres.png)
-
 HerCall is a multilingual portal that brings together support contacts, laws, and assistance resources organized by country. This document describes only the data pipeline that powers the **portal MVP**.
 
 
+### **Data Analysis:** [HerCall — Violence Against Women (biavascobv)](https://github.com/biavascobv/Hercall_DataAnalysis_Violence-Against-Women)
 
-
+ 
 
 ## How data moves through the pipeline
 
@@ -73,12 +72,3 @@ The tables are in project `databv-515802`, dataset `hercall`.
 - Original text is preserved. Translations are stored in separate fields by language.
 - Source information and reference links should travel with published records to support verification and updates.
 
-## GitHub files
-
-Keep the SVG in the `assets/` folder at the same level as this README so GitHub can render the diagram:
-
-```text
-README_EN.md
-assets/
-└── hercall-data-pipeline-en.svg
-```
