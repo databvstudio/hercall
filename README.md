@@ -13,7 +13,7 @@ HerCall helps women find support and information on protection from violence in 
 - **Switch languages.** The interface is available in Brazilian Portuguese, English, and Spanish.
 - **Suggest a resource or correction.** Use **Contribute more information** to share a new resource or suggest an update for review.
 
-## MVP status
+## The MVP
 
 The MVP was a mobile-friendly, multilingual directory with a country selector, expandable support and legal sections, and an interactive coverage map. Availability varies by country and category. The map shows resources listed in HerCall and may cover only part of the support available locally.
 
@@ -21,7 +21,8 @@ The portal reads a country-level data export. Python notebooks prepare the sourc
 
 ![HerCall MVP layout on desktop and mobile](./assets/HerCall-Desktop-and-Mobile.png)
 
-## Interface preview
+## Interface preview (Working) [Available here! ](https://hercall.infoclick.app/)
+
 
 ### Mobile and language options
 
