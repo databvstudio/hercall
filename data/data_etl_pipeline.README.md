@@ -1,9 +1,11 @@
 
 # HerCall - Portal Data Pipeline
 
-HerCall is a multilingual portal that brings together support contacts, laws, and assistance resources organized by country. This document describes only the data pipeline that powers the **portal**.
+HerCall is a multilingual portal that brings together support contacts, laws, and assistance resources organized by country. This document describes only the data pipeline that powers the **portal** [Visit the HerCall portal](https://hercall.infoclick.app/)
 
 🔗 [Project Plataform Hercall](README.md)
+
+---
 
 ![HerCall portal data pipeline](./hercall-data-pipeline-en.svg)
 
