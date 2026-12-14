@@ -3,8 +3,6 @@
 [Visit the HerCall portal](https://hercall.infoclick.app/)
 
 
-
-
 HerCall helps women find support and information on protection from violence in the country they are in. It brings together emergency numbers, helplines, shelters, other support services, and links to legal resources. Visitors can look up a country directly or use the global coverage map to see which types of support are listed.
 
 ## How it works
@@ -17,6 +15,7 @@ HerCall helps women find support and information on protection from violence in 
 - **Suggest a resource or correction.** Use **Contribute more information** to share a new resource or suggest an update for review.
 
 🔗 [Technical Architecture: For detailed BigQuery data modeling, table schemas, and data governance principles, check the Data Pipeline Documentation](./data/data_etl_pipeline.README.md)
+
 
 ## The MVP
 
