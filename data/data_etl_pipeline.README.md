@@ -1,5 +1,5 @@
 
-# HerCall — Portal Data Pipeline (MVP)
+# HerCall - Portal Data Pipeline
 
 HerCall is a multilingual portal that brings together support contacts, laws, and assistance resources organized by country. This document describes only the data pipeline that powers the **portal MVP**.
 
