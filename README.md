@@ -1,42 +1,71 @@
-
 <img src="assets/hercall_logo.png" alt="HerCall" width="240">
 
-https://hercall.databvstudio.com
+[Visit the HerCall portal](https://hercall.infoclick.app/)
 
-HerCall helps women quickly find emergency and support contacts for the country they are in. Select a country to see local contact numbers, use the call buttons, and consult official information about laws and protections. The project also uses data visualization to help visitors understand violence against women.
+HerCall helps women find support and information on protection from violence in the country they are in. It brings together emergency numbers, helplines, shelters, other support services, and links to legal resources. Visitors can look up a country directly or use the global coverage map to see which types of support are listed.
 
 ## How it works
 
-- **Find help by country.** The country selector updates the contacts and legal resources shown on the page. Call and SMS links open the relevant app on supported devices.
-- **Learn about local rights.** The expandable rights section provides links to official legislation and support services for the selected country.
-- **Switch languages.** The interface is available in Brazilian Portuguese, English, and Spanish. Changing the language preserves the selected country.
-- **Explore the data.** The page has a dedicated Power BI panel alongside the support features.
+- **Find support by country.** Select a country to see its listed emergency and support contacts. Call and WhatsApp buttons open the appropriate app where available. Contact cards include a source or service link when one is provided.
+- **Find shelters and other support resources.** Expand the relevant sections to see shelters, referral services, and other resources for the selected country. Some shelters keep their addresses confidential for safety.
+- **Look up local legislation.** The laws section lists legislation and protection measures, with links to official references where available.
+- **Explore global coverage.** Use the interactive map to see where HerCall lists phone contacts, laws, shelters, or other resources. Select a marker to see the totals by category and the support information for that country.
+- **Switch languages.** The interface is available in Brazilian Portuguese, English, and Spanish.
+- **Suggest a resource or correction.** Use **Contribute more information** to share a new resource or suggest an update for review.
 
 ## MVP status
 
-The current version includes a sample directory for Brazil and Portugal. It loads from data bundled in the HTML. The Power BI panel shows an illustrative preview until an embed URL is configured for the selected language.
+The MVP was a mobile-friendly, multilingual directory with a country selector, expandable support and legal sections, and an interactive coverage map. Availability varies by country and category. The map shows resources listed in HerCall and may cover only part of the support available locally.
+
+The portal reads a country-level data export. Python notebooks prepare the source records, BigQuery organizes the data, and the export supplies the records displayed in the portal. The interactive map uses Leaflet and OpenStreetMap.
+
+![HerCall MVP layout on desktop and mobile](./assets/HerCall-Desktop-and-Mobile.png)
 
 ## Interface preview
 
-![HerCall desktop and mobile layouts](assets/hercall-desktop-mobile.png)
+### Mobile and language options
 
-[Desktop with the rights section open](assets/hercall-desktop-direitos-abertos.png) · [Mobile layout](assets/hercall-mobile.png)
+![HerCall mobile interface in Brazilian Portuguese, English, and Spanish](./assets/home_multilanguage.png)
+
+### Portal sections and their data sources
+
+![HerCall sections and the BigQuery tables and views that support them](./assets/screens_all.png)
+
+### Desktop
+
+![HerCall desktop interface with the global coverage map and country support sections](./assets/portal_web_desktop.png)
 
 ## Run locally
 
-Open `index.html` in your browser. Keep the `assets/` and `databv_assets/` folders beside it so both logos load. The site uses HTML, CSS, and JavaScript and runs without a build step.
+From the repository root, start a local HTTP server so the browser can load the JSON directory.
+
+```bash
+python3 -m http.server 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). Keep `index.html` at the root alongside the `assets/`, `databv_assets/`, and `data/` directories. The site uses HTML, CSS, and JavaScript and requires no build step.
 
 ## Configuration
 
-| Setting in `index.html` | Purpose |
+| File or setting | Purpose |
 | --- | --- |
-| `countriesUrl` | Optional URL for an external JSON directory. The response should match the structure of the bundled `countries-data` block. Leave it empty to use the bundled data. |
-| `powerBiEmbedUrls` | Power BI embed URL per language. Use the URL from the iframe's `src` for `pt-BR`, `en`, or `es`. An empty value keeps the preview for that language. |
+| `data/hercall.json` | Published directory data by country, including contacts, shelters, other resources, and laws. |
+| `assets/` and `databv_assets/` | Portal images and brand assets. |
+| `index.html` | Entry point for the static site. |
+| Cloudflare Pages | Hosts the static site from the repository root. |
 
-Cloudflare Pages serves the repository root, with `index.html` as the entry point.
+
+## Video
+
+<a href="https://www.youtube.com/shorts/90CFzD_EasM">
+  <img src="https://i.ytimg.com/vi/90CFzD_EasM/hqdefault.jpg" alt="Play the HerCall demo on YouTube" width="100%">
+</a>
+
+[Watch the HerCall demo on YouTube](https://www.youtube.com/shorts/90CFzD_EasM)
+
 
 ## Credits
 
-A DataBV project by Bia Vasconcelos.
+A DataBV project by Bia Vasconcelos.[Github](https://github.com/biavascobv)
 
 <img src="databv_assets/logo.png" alt="DataBV" width="56">
