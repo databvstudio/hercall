@@ -73,3 +73,6 @@ The tables are in project `databv-515802`, dataset `hercall`.
 - Original text is preserved. Translations are stored in separate fields by language.
 - Source information and reference links should travel with published records to support verification and updates.
 
+
+![HerCall portal data pipeline](./screens_data.png)
+
