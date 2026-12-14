@@ -1,6 +1,7 @@
 <img src="assets/hercall_logo.png" alt="HerCall" width="240">
 
 [Visit the HerCall portal](https://hercall.infoclick.app/)
+---
 
 
 HerCall helps women find support and information on protection from violence in the country they are in. It brings together emergency numbers, helplines, shelters, other support services, and links to legal resources. Visitors can look up a country directly or use the global coverage map to see which types of support are listed.
@@ -62,14 +63,15 @@ Open [http://localhost:8000](http://localhost:8000). Keep `index.html` at the ro
 
 
 ## Video
+[Watch the HerCall demo on YouTube](https://www.youtube.com/shorts/90CFzD_EasM)
 
 <a href="https://www.youtube.com/shorts/90CFzD_EasM">
   <img src="https://i.ytimg.com/vi/90CFzD_EasM/hqdefault.jpg" alt="Play the HerCall demo on YouTube" width="100%">
 </a>
 
-[Watch the HerCall demo on YouTube](https://www.youtube.com/shorts/90CFzD_EasM)
 
 
+[Project](https://projects.databvstudio.com/hercall)
 ## Credits
 
 A DataBV project by Bia Vasconcelos.[Github](https://github.com/biavascobv)
